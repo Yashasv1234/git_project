@@ -1,0 +1,33 @@
+:root{--ink:#10302b;--paper:#f3f8f6;--leaf:#0f766e;--blue:#1d4ed8;--amber:#f59e0b;--green:#15803d;--red:#dc2626}
+body{font-family:"Noto Sans","Noto Sans Kannada","Noto Sans Devanagari",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+:focus-visible{outline:4px solid var(--amber);outline-offset:3px}
+.glass{background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border:1px solid #cfe3de;border-radius:1.25rem}
+.big-tap{min-height:64px;font-size:1.2rem;font-weight:700;border-radius:1rem;border:3px solid #cfe3de;background:#fff;transition:transform .15s,border-color .15s}
+.big-tap:active{transform:scale(.97)}
+.big-tap[aria-pressed="true"]{border-color:var(--leaf);background:#d9f2ec}
+.token-id{font-size:clamp(3.5rem,18vw,7rem);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.step-enter{animation:slide .35s ease-out both}
+@keyframes slide{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+.glow-cta{background:var(--leaf);color:#fff;animation:glow 2s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 12px rgba(15,118,110,.18)}}
+.status-blue{background:var(--blue);color:#fff}
+.status-amber{background:var(--amber);color:#201400}
+.status-green{background:var(--green);color:#fff;animation:ring 1.2s infinite}
+.status-red{background:var(--red);color:#fff;animation:ring 1.2s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(245,158,11,.8)}100%{box-shadow:0 0 0 20px rgba(245,158,11,0)}}
+.live-dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:#22c55e;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.3}}
+.progress{height:12px;background:#d5e6e2;border-radius:9px;overflow:hidden}
+.progress>span{display:block;height:100%;background:var(--leaf);transition:width .6s ease}
+.modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(5,25,22,.7)}
+.modal[hidden],[hidden]{display:none!important}
+.demo-banner{background:#fef3c7;color:#713f12;text-align:center;padding:.4rem;font-size:.9rem}
+/* TV board */
+.tv{background:#06211d;color:#fff;min-height:100vh;overflow:hidden}
+.tv-token{font-size:clamp(4rem,9vw,10rem);font-weight:900;line-height:1}
+.flash{animation:flash .7s ease-in-out 6}
+@keyframes flash{50%{background:var(--amber);color:#201400;transform:scale(1.03)}}
+.ticker{overflow:hidden;white-space:nowrap;font-size:2rem}
+.ticker>span{display:inline-block;padding-left:100%;animation:scroll 30s linear infinite}
+@keyframes scroll{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ticker{white-space:normal}.ticker>span{padding:0}}
